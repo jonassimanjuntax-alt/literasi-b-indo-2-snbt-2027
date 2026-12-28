@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Smooth compositor-only mechanical light-wave border rotation */
+@keyframes beam-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #050b18;
+  color: #f1f5f9;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #050b18;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(14, 165, 233, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(234, 179, 8, 0.08), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(37, 99, 235, 0.1), transparent 60%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.animate-enter {
+  animation: enter-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.cover-aura {
+  animation: glow-breathe 5.5s ease-in-out infinite;
+}
+
+/*
+ * Animated mechanical light-wave border for stimulus & question frames.
+ * Uses overflow:hidden + transform:rotate() pseudo-element so the browser
+ * animates strictly on the compositor layer with zero per-frame repaint lag.
+ */
+.neon-beam-frame,
+.neon-beam-frame--question,
+.neon-beam-frame--explanation {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  padding: 1.5px;
+  background-color: rgba(30, 58, 138, 0.38);
+  box-shadow: 0 14px 32px -22px rgba(2, 6, 23, 0.85);
+}
+
+.neon-beam-frame--question {
+  border-radius: 1rem;
+  background-color: rgba(30, 41, 59, 0.65);
+}
+
+.neon-beam-frame--explanation {
+  border-radius: 1rem;
+  background-color: rgba(16, 185, 129, 0.35);
+}
+
+.neon-beam-frame::before,
+.neon-beam-frame--question::before,
+.neon-beam-frame--explanation::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  height: 240%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.95) 42deg,
+    rgba(250, 204, 21, 0.78) 72deg,
+    transparent 112deg,
+    transparent 185deg,
+    rgba(37, 99, 235, 0.88) 235deg,
+    rgba(34, 211, 238, 0.92) 275deg,
+    transparent 315deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: beam-rotate 10s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.neon-beam-frame--question::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(59, 130, 246, 0.85) 45deg,
+    rgba(34, 211, 238, 0.9) 78deg,
+    transparent 118deg,
+    transparent 210deg,
+    rgba(245, 158, 11, 0.7) 265deg,
+    rgba(56, 189, 248, 0.8) 300deg,
+    transparent 335deg
+  );
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+.neon-beam-frame--explanation::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(52, 211, 153, 0.92) 52deg,
+    rgba(250, 204, 21, 0.76) 95deg,
+    transparent 138deg,
+    transparent 215deg,
+    rgba(14, 165, 233, 0.85) 268deg,
+    transparent 315deg
+  );
+  animation-duration: 14s;
+}
+
+.neon-beam-inner,
+.neon-beam-inner--question,
+.neon-beam-inner--explanation {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.125rem - 1.5px);
+  background: linear-gradient(180deg, #0b162b 0%, #091224 100%);
+}
+
+.neon-beam-inner--question {
+  border-radius: calc(1rem - 1.5px);
+  background: linear-gradient(180deg, #0c172e 0%, #0a1427 100%);
+}
+
+.neon-beam-inner--explanation {
+  border-radius: calc(1rem - 1.5px);
+  background: linear-gradient(180deg, #091b26 0%, #081520 100%);
+}
+
+/* Custom calm scrollbar for sticky stimulus reading column */
+.reading-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reading-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 999px;
+}
+
+.reading-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+}
+
+.reading-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-beam-frame,
+  .neon-beam-frame--question,
+  .neon-beam-frame--explanation,
+  .animate-float-slow,
+  .cover-aura,
+  .animate-enter {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

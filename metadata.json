@@ -1,0 +1,6 @@
+{
+  "name": "LITERASI DALAM BAHASA INDONESIA GACOR MISTER JONAS 2",
+  "description": "Aplikasi web interaktif latihan dan try out SNBT 2027 Literasi dalam Bahasa Indonesia lengkap dengan 30 soal baru terstruktur 6 stimulus bersama, pembahasan formal & cara cepat, narator suara dwibahasa, serta sistem estimasi skor IRT 200–800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
